@@ -1,0 +1,2190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saharsa Interior House</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --pure-black: #080808;
+      --text-black: #111111;
+      --light-yellow: #FFF200;
+      --deep-yellow: #FFB300;
+      --deep-red: #8E0B13;
+      --pure-white: #ffffff;
+      --border-light: rgba(255, 255, 255, 0.16);
+      --border-dark: rgba(0, 0, 0, 0.12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--pure-black);
+      color: var(--pure-white);
+      width: 100%;
+      max-width: 100%;
+      min-height: 100vh;
+      padding-bottom: 80px;
+      overflow-x: clip;
+      position: relative;
+    }
+
+    /* ================= TEXT & ELEMENT REVEAL ANIMATIONS ================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal.reveal-left {
+      transform: translateX(-24px);
+    }
+
+    .reveal.reveal-right {
+      transform: translateX(24px);
+    }
+
+    .reveal.reveal-zoom {
+      transform: translateY(18px) scale(0.96);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translate(0, 0) scale(1);
+    }
+
+    .hero-reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      animation: heroTextReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      will-change: opacity, transform;
+    }
+
+    .hero-delay-1 { animation-delay: 0.25s; }
+    .hero-delay-2 { animation-delay: 0.40s; }
+    .hero-delay-3 { animation-delay: 0.55s; }
+    .hero-delay-4 { animation-delay: 0.70s; }
+    .hero-delay-5 { animation-delay: 0.85s; }
+
+    @keyframes heroTextReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ================= 1. TOP RUNNING HEADLINE BAR ================= */
+    .top-bar {
+      background-color: var(--deep-red);
+      color: var(--pure-white);
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .live-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+      background-color: var(--deep-red);
+      z-index: 2;
+      padding-right: 4px;
+    }
+
+    .live-badge {
+      background-color: var(--light-yellow);
+      color: var(--pure-black);
+      font-weight: 800;
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 3px;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+    }
+
+    .diamond-dot {
+      color: var(--deep-yellow);
+      font-size: 11px;
+    }
+
+    .ticker-wrap {
+      flex: 1;
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+      min-width: 0;
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 32px;
+      animation: tickerRun 22s linear infinite;
+    }
+
+    .ticker-wrap:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: var(--pure-white);
+      font-size: 12px;
+    }
+
+    .ticker-item svg {
+      width: 15px;
+      height: 15px;
+      stroke: var(--deep-yellow);
+      flex-shrink: 0;
+    }
+
+    @keyframes tickerRun {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ================= 2. MAIN HEADER ================= */
+    .main-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 18px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      overflow: hidden;
+      width: 100%;
+      background-color: #16181d;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .header-architect-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .header-black-dim {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.36);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .brand-logo {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .logo-circle {
+      width: 46px;
+      height: 46px;
+      background-color: var(--pure-white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 5px;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+    }
+
+    .sih-icon {
+      width: 100%;
+      height: 100%;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: clamp(13.5px, 3.6vw, 18.5px);
+      letter-spacing: 0.7px;
+      color: var(--pure-white);
+      line-height: 1.25;
+      white-space: nowrap;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+    }
+
+    .brand-sub-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 6px;
+      width: 100%;
+    }
+
+    .sub-line {
+      height: 1.5px;
+      width: 24px;
+      background-color: var(--pure-white);
+      opacity: 0.85;
+    }
+
+    .brand-location {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3.5px;
+      color: var(--pure-white);
+      text-transform: uppercase;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+    }
+
+    .menu-btn {
+      position: relative;
+      z-index: 2;
+      width: 42px;
+      height: 42px;
+      background-color: rgba(10, 11, 14, 0.55);
+      border: 1px solid rgba(255, 224, 140, 0.45);
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4.5px;
+      cursor: pointer;
+      flex-shrink: 0;
+      backdrop-filter: blur(2px);
+    }
+
+    .menu-btn span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      background-color: var(--pure-white);
+      border-radius: 2px;
+      transition: 0.25s ease;
+    }
+
+    .mobile-nav {
+      background-color: #111111;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      border-bottom: 1px solid var(--border-light);
+      width: 100%;
+    }
+
+    .mobile-nav.open {
+      max-height: 320px;
+    }
+
+    .mobile-nav a {
+      display: block;
+      padding: 13px 18px;
+      color: var(--pure-white);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .mobile-nav a:hover {
+      background-color: #222222;
+      color: var(--light-yellow);
+    }
+
+    /* ================= 3. HERO SECTION WITH 3 REELS ================= */
+    .hero-section {
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+      padding: 36px 18px 46px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      background-color: #1a1800;
+    }
+
+    .reel-backdrop {
+      position: absolute;
+      inset: -18%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      transform: rotate(-8deg) scale(1.08);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .reel-column-entry {
+      opacity: 0;
+      will-change: opacity, transform;
+    }
+
+    .reel-column-entry.entry-1 {
+      animation: reelGentleFromTop 1.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
+    }
+
+    .reel-column-entry.entry-2 {
+      animation: reelGentleFromBottom 1.65s cubic-bezier(0.22, 1, 0.36, 1) 0.32s forwards;
+    }
+
+    .reel-column-entry.entry-3 {
+      animation: reelGentleFromTop 1.75s cubic-bezier(0.22, 1, 0.36, 1) 0.52s forwards;
+    }
+
+    @keyframes reelGentleFromTop {
+      0% {
+        opacity: 0;
+        transform: translateY(-130px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes reelGentleFromBottom {
+      0% {
+        opacity: 0;
+        transform: translateY(130px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reel-column {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: rgba(255, 242, 0, 0.08);
+      padding: 8px 6px;
+      border-left: 3px dashed rgba(255, 242, 0, 0.35);
+      border-right: 3px dashed rgba(255, 242, 0, 0.35);
+      will-change: transform;
+    }
+
+    .reel-column.scroll-up {
+      animation: reelBriskUp 18s linear infinite;
+    }
+
+    .reel-column.scroll-down {
+      animation: reelBriskDown 20s linear infinite;
+    }
+
+    @keyframes reelBriskUp {
+      0% { transform: translateY(0%); }
+      100% { transform: translateY(-50%); }
+    }
+
+    @keyframes reelBriskDown {
+      0% { transform: translateY(-50%); }
+      100% { transform: translateY(0%); }
+    }
+
+    .reel-frame {
+      width: 100%;
+      height: 155px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 242, 0, 0.32);
+      flex-shrink: 0;
+      animation: reelFrameFadeInOut 4.8s ease-in-out infinite;
+      will-change: opacity, transform;
+    }
+
+    .reel-column .reel-frame:nth-child(2n) {
+      animation-delay: 1.2s;
+    }
+
+    .reel-column .reel-frame:nth-child(3n) {
+      animation-delay: 2.4s;
+    }
+
+    .reel-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    @keyframes reelFrameFadeInOut {
+      0%, 100% {
+        opacity: 0.38;
+        transform: scale(0.97);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.02);
+      }
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 242, 0, 0.28) 0%,
+        rgba(255, 238, 0, 0.20) 50%,
+        rgba(255, 242, 0, 0.32) 100%
+      ),
+      rgba(15, 14, 0, 0.48);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 540px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: clamp(28px, 7.2vw, 39px);
+      line-height: 1.22;
+      color: var(--pure-white);
+      margin-bottom: 14px;
+      letter-spacing: 0.3px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: clamp(20px, 5vw, 25px);
+      line-height: 1.35;
+      color: var(--pure-white);
+      margin-bottom: 14px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-subtitle em {
+      font-style: italic;
+      font-weight: 700;
+    }
+
+    .hero-desc {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14.5px;
+      font-weight: 500;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.96);
+      margin-bottom: 24px;
+    }
+
+    .hero-features {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px 12px;
+      margin-bottom: 28px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--pure-white);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .feature-item svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--pure-white);
+      flex-shrink: 0;
+    }
+
+    .hero-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .btn-consult {
+      background-color: var(--pure-black);
+      color: var(--pure-white);
+      border: 1.5px solid var(--light-yellow);
+      border-radius: 50px;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+
+    .btn-consult svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--light-yellow);
+    }
+
+    .btn-call {
+      background-color: rgba(8, 8, 8, 0.45);
+      color: var(--pure-white);
+      border: 1.5px solid var(--pure-white);
+      border-radius: 50px;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+
+    .btn-call svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--pure-white);
+    }
+
+    /* ================= 4. HOUSE FRAME ================= */
+    .house-showcase {
+      position: relative;
+      z-index: 2;
+      max-width: 380px;
+      margin: 10px auto 0;
+      width: 100%;
+      filter: drop-shadow(0 0 1.2px #050505) drop-shadow(0 0 1.2px #050505);
+    }
+
+    .house-outer-border {
+      width: 100%;
+      aspect-ratio: 1 / 1.08;
+      background-color: var(--light-yellow);
+      padding: 5px;
+      clip-path: polygon(50% 0%, 100% 34%, 92% 34%, 92% 100%, 8% 100%, 8% 34%, 0% 34%);
+    }
+
+    .house-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+      clip-path: polygon(50% 1.4%, 98.3% 34%, 90.6% 34%, 90.6% 98.8%, 9.4% 98.8%, 9.4% 34%, 1.7% 34%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #111111;
+    }
+
+    .house-slides-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .house-zoom-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0;
+      transform: scale(1);
+      transform-origin: center center;
+      will-change: transform, opacity;
+      animation: houseZoomInOutCycle 13.5s ease-in-out infinite;
+    }
+
+    .house-zoom-slide.slide-1 { animation-delay: 0s; }
+    .house-zoom-slide.slide-2 { animation-delay: 4.5s; }
+    .house-zoom-slide.slide-3 { animation-delay: 9s; }
+
+    @keyframes houseZoomInOutCycle {
+      0% {
+        opacity: 0;
+        transform: scale(1);
+      }
+      6% {
+        opacity: 1;
+        transform: scale(1.03);
+      }
+      18% {
+        opacity: 1;
+        transform: scale(1.14);
+      }
+      28% {
+        opacity: 1;
+        transform: scale(1.01);
+      }
+      33.33% {
+        opacity: 0;
+        transform: scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(1);
+      }
+    }
+
+    .house-tint {
+      position: absolute;
+      inset: 0;
+      background: rgba(8, 8, 8, 0.36);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .center-rotator-badge {
+      position: relative;
+      z-index: 3;
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      background-color: rgba(8, 8, 8, 0.85);
+      border: 2px solid var(--light-yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 24px;
+    }
+
+    .rotating-ring-svg {
+      position: absolute;
+      inset: 4px;
+      width: calc(100% - 8px);
+      height: calc(100% - 8px);
+      animation: spinLogo 14s linear infinite;
+    }
+
+    @keyframes spinLogo {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .center-static-icon {
+      width: 56px;
+      height: 56px;
+      background-color: var(--pure-white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      z-index: 2;
+    }
+
+    .house-caption {
+      position: absolute;
+      bottom: 16px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      z-index: 3;
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--pure-white);
+      padding: 0 24px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+    }
+
+    /* ================= 5. CLIENTS & WORKS ================= */
+    .clients-works-section {
+      background-color: var(--pure-white);
+      color: var(--text-black);
+      padding: 36px 18px 24px;
+      width: 100%;
+    }
+
+    .clients-works-container {
+      max-width: 540px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .clients-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: clamp(25px, 6.8vw, 32px);
+      color: var(--deep-red);
+      margin-bottom: 18px;
+      letter-spacing: 0.3px;
+    }
+
+    .collage-3-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .collage-left-tall {
+      height: 292px;
+      border-radius: 14px;
+      border: 2.5px solid var(--light-yellow);
+      overflow: hidden;
+    }
+
+    .collage-left-tall img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .collage-right-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: 292px;
+    }
+
+    .collage-right-item {
+      flex: 1;
+      border-radius: 14px;
+      border: 2.5px solid var(--light-yellow);
+      overflow: hidden;
+    }
+
+    .collage-right-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .below-collage-split {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 14px;
+      align-items: center;
+      padding-top: 4px;
+    }
+
+    .tick-points-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .tick-point-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--text-black);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .tick-circle-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1.5px solid var(--deep-yellow);
+      background-color: #fffdf0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .tick-circle-btn svg {
+      width: 13px;
+      height: 13px;
+      stroke: var(--deep-red);
+    }
+
+    .laurel-shine-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 168px;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+      border-radius: 50%;
+      overflow: hidden;
+    }
+
+    .laurel-badge-content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .laurel-wreath-svg {
+      position: absolute;
+      inset: 2px;
+      width: calc(100% - 4px);
+      height: calc(100% - 4px);
+      z-index: 0;
+    }
+
+    .laurel-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-black);
+      line-height: 1.05;
+      z-index: 2;
+    }
+
+    .laurel-stars {
+      font-size: 11px;
+      color: var(--deep-yellow);
+      letter-spacing: 1px;
+      margin: 2px 0;
+      z-index: 2;
+    }
+
+    .laurel-sub {
+      font-size: 10px;
+      font-weight: 600;
+      color: #444444;
+      line-height: 1.2;
+      z-index: 2;
+    }
+
+    .laurel-shine-wrap::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -135%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.85),
+        rgba(255, 242, 0, 0.45),
+        transparent
+      );
+      transform: skewX(-24deg);
+      animation: laurelShine 2.5s ease-in-out infinite;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    @keyframes laurelShine {
+      0% { left: -135%; }
+      60%, 100% { left: 165%; }
+    }
+
+    /* ================= 5.5 CURLY S-RIBBON + PROFESSIONAL PRICE ESTIMATOR ================= */
+    .estimator-section {
+      background-color: var(--pure-white);
+      color: var(--text-black);
+      padding: 14px 18px 28px;
+      width: 100%;
+    }
+
+    .estimator-container {
+      max-width: 540px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .curly-ribbon-stage {
+      position: relative;
+      margin: 10px -18px 22px;
+      padding: 10px 6px 14px;
+      opacity: 0;
+      transform: translateY(-24px) scale(0.84) rotate(-3deg);
+      transition: opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.44s cubic-bezier(0.34, 1.56, 0.64, 1);
+      will-change: transform, opacity;
+    }
+
+    .curly-ribbon-stage.is-visible {
+      opacity: 1;
+      transform: translateY(0px) scale(1) rotate(0deg);
+    }
+
+    .curly-ribbon-svg-wrap {
+      position: relative;
+      width: 100%;
+      height: 76px;
+      overflow: hidden;
+    }
+
+    .curly-ribbon-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .curly-text-loop {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9.2px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      fill: #ffffff;
+    }
+
+    .open-estimator-layout {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 16px;
+      align-items: center;
+      padding: 4px 0 12px;
+    }
+
+    .open-chart-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pie-svg-wrap {
+      position: relative;
+      width: 146px;
+      height: 146px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pie-chart-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: visible;
+    }
+
+    .pie-slice {
+      transition: stroke-dasharray 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  stroke-dashoffset 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .pie-center-hole {
+      position: absolute;
+      inset: 26px;
+      background-color: var(--pure-white);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4px;
+    }
+
+    .pie-hole-sub {
+      font-size: 9px;
+      font-weight: 700;
+      color: #666666;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .pie-hole-total {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-black);
+      margin-top: 1px;
+      line-height: 1.15;
+    }
+
+    .pie-hole-sqft {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--deep-red);
+      margin-top: 2px;
+    }
+
+    .open-controls-area {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .open-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .label-square-feet {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--text-black);
+      letter-spacing: 0.2px;
+      line-height: 1.2;
+    }
+
+    .label-select-service {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--deep-red);
+      letter-spacing: 0.2px;
+      line-height: 1.2;
+    }
+
+    .pro-input-shell {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      border: 1.5px solid rgba(0, 0, 0, 0.24);
+      border-radius: 8px;
+      background-color: var(--pure-white);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pro-input-shell:focus-within {
+      border-color: var(--deep-red);
+      box-shadow: 0 0 0 3px rgba(142, 11, 19, 0.08);
+    }
+
+    .pro-number-input {
+      width: 100%;
+      padding: 10px 68px 10px 12px;
+      border: none;
+      background: transparent;
+      color: var(--text-black);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      outline: none;
+      -moz-appearance: textfield;
+    }
+
+    .pro-number-input::-webkit-outer-spin-button,
+    .pro-number-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .pro-unit-tag {
+      position: absolute;
+      right: 11px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #666666;
+      letter-spacing: 0.4px;
+      pointer-events: none;
+    }
+
+    .pro-select {
+      width: 100%;
+      padding: 10px 11px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(0, 0, 0, 0.24);
+      background-color: var(--pure-white);
+      color: var(--text-black);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pro-select:focus {
+      border-color: var(--deep-red);
+      box-shadow: 0 0 0 3px rgba(142, 11, 19, 0.08);
+    }
+
+    .open-estimate-line {
+      margin-top: 6px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(0, 0, 0, 0.16);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .open-estimate-label {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text-black);
+    }
+
+    .open-estimate-value {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(19px, 5.2vw, 24px);
+      font-weight: 800;
+      color: var(--deep-red);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 390px) {
+      .open-estimator-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ================= 6. OUR SERVICES & OTHERS ================= */
+    .white-services-section {
+      background-color: var(--pure-white);
+      color: var(--text-black);
+      padding: 28px 18px 46px;
+      width: 100%;
+    }
+
+    .white-services-container {
+      max-width: 540px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .services-red-heading {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: clamp(26px, 7vw, 34px);
+      color: var(--deep-red);
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+
+    .services-black-intro {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--text-black);
+      line-height: 1.55;
+      margin-bottom: 24px;
+    }
+
+    .service-cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .white-service-card {
+      background-color: var(--pure-white);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      border-radius: 16px;
+      padding: 14px 14px 18px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+    }
+
+    .service-photo-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      min-height: 210px;
+      max-height: 260px;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      background-color: #141414;
+    }
+
+    .service-photo-wrap img.main-srv-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .service-inset-circle {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      border: 3px solid var(--light-yellow);
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+      background-color: var(--pure-white);
+    }
+
+    .service-inset-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .service-card-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .service-card-title-row svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--deep-yellow);
+      flex-shrink: 0;
+    }
+
+    .service-card-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 21px;
+      color: var(--text-black);
+      line-height: 1.25;
+    }
+
+    .service-card-desc {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13.5px;
+      font-weight: 400;
+      color: var(--text-black);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .service-action-row {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .view-now-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--deep-red);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* Others Services Block */
+    .others-services-block {
+      margin-top: 34px;
+      padding-top: 24px;
+      border-top: 1.5px dashed rgba(0, 0, 0, 0.14);
+    }
+
+    .others-heading {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: clamp(23px, 6.2vw, 29px);
+      color: var(--deep-red);
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+
+    .others-sub {
+      font-size: 13.5px;
+      color: var(--text-black);
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .others-pills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .other-service-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background-color: #fafafa;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      color: var(--text-black);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .other-service-pill:hover {
+      border-color: var(--deep-red);
+      background-color: #fff9f9;
+      color: var(--deep-red);
+    }
+
+    .other-service-pill span.pill-arrow {
+      color: var(--deep-red);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* ================= 6.5 FOOTER ================= */
+    .site-footer {
+      background-color: var(--deep-red);
+      color: var(--pure-white);
+      padding: 36px 18px 34px;
+      width: 100%;
+      border-top: 3px solid var(--light-yellow);
+    }
+
+    .footer-container {
+      max-width: 540px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .footer-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .footer-logo-circle {
+      width: 52px;
+      height: 52px;
+      background-color: var(--pure-white);
+      border-radius: 50%;
+      border: 2px solid var(--light-yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .footer-brand-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .footer-brand-name {
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: clamp(15px, 4.2vw, 20px);
+      letter-spacing: 0.7px;
+      color: var(--pure-white);
+      line-height: 1.2;
+    }
+
+    .footer-brand-sub {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      color: var(--light-yellow);
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .footer-tagline {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13.5px;
+      font-weight: 400;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 20px;
+    }
+
+    .footer-social-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .footer-social-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: rgba(8, 8, 8, 0.34);
+      border: 1.5px solid rgba(255, 255, 255, 0.32);
+      color: var(--pure-white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .footer-social-btn:hover {
+      background-color: var(--pure-black);
+      border-color: var(--light-yellow);
+      color: var(--light-yellow);
+      transform: translateY(-2px);
+    }
+
+    .footer-social-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .footer-links-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.25fr;
+      gap: 22px;
+      margin-bottom: 26px;
+    }
+
+    .footer-col-heading {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--light-yellow);
+      margin-bottom: 14px;
+    }
+
+    .footer-nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-nav-list a {
+      color: var(--pure-white);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.4;
+      display: inline-block;
+    }
+
+    .footer-nav-list a:hover {
+      color: var(--light-yellow);
+    }
+
+    .footer-contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      color: var(--pure-white);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    .footer-contact-item:hover {
+      color: var(--light-yellow);
+    }
+
+    .footer-contact-item svg {
+      width: 16px;
+      height: 16px;
+      stroke: var(--light-yellow);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .footer-bottom-meta {
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .footer-copyright {
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.45;
+    }
+
+    .footer-powered-by {
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.88);
+      line-height: 1.45;
+    }
+
+    .footer-powered-by a {
+      color: var(--light-yellow);
+      font-weight: 800;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 242, 0, 0.55);
+    }
+
+    .footer-powered-by a:hover {
+      color: var(--pure-white);
+      border-bottom-color: var(--pure-white);
+    }
+
+    @media (max-width: 390px) {
+      .footer-links-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ================= 7. BOTTOM STICKY BAR ================= */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background-color: var(--pure-white);
+      border-top: 1px solid var(--border-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      z-index: 100;
+    }
+
+    .bottom-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-decoration: none;
+      color: var(--text-black);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .bottom-item svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .bottom-book-btn {
+      flex: 1.25;
+      background-color: var(--deep-red);
+      color: var(--pure-white);
+      border: 1.5px solid var(--deep-red);
+      border-radius: 8px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .bottom-book-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: var(--pure-white);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. TOP RUNNING HEADLINE BAR -->
+  <div class="top-bar">
+    <div class="live-left">
+      <span class="live-badge">LIVE</span>
+      <span class="diamond-dot">◆</span>
+    </div>
+
+    <div class="ticker-wrap">
+      <div class="ticker-track">
+        <span class="ticker-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/>
+          </svg>
+          Free 3D Home Consultation &amp; Site Visit in Saharsa
+        </span>
+        <span class="ticker-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+          Modular Kitchen • False Ceiling • Wall Paneling
+        </span>
+        <span class="ticker-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          Serving Saharsa, Madhepura, Katihar &amp; All Bihar
+        </span>
+
+        <!-- Duplicate for seamless loop -->
+        <span class="ticker-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/>
+          </svg>
+          Free 3D Home Consultation &amp; Site Visit in Saharsa
+        </span>
+        <span class="ticker-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+          Modular Kitchen • False Ceiling • Wall Paneling
+        </span>
+        <span class="ticker-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          Serving Saharsa, Madhepura, Katihar &amp; All Bihar
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. MAIN HEADER -->
+  <header class="main-header">
+    <svg class="header-architect-bg" viewBox="0 0 800 130" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="charcoalWall" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#17191e"/>
+          <stop offset="50%" stop-color="#22252c"/>
+          <stop offset="100%" stop-color="#14161b"/>
+        </linearGradient>
+
+        <linearGradient id="warmCoveLight" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFF5CC" stop-opacity="0.96"/>
+          <stop offset="16%" stop-color="#FFCA57" stop-opacity="0.82"/>
+          <stop offset="48%" stop-color="#A8742A" stop-opacity="0.34"/>
+          <stop offset="100%" stop-color="#14161b" stop-opacity="0"/>
+        </linearGradient>
+
+        <pattern id="flutedSlats" width="12" height="130" patternUnits="userSpaceOnUse">
+          <rect x="0" y="0" width="7" height="130" fill="#2c2927"/>
+          <rect x="0" y="0" width="1.6" height="130" fill="#5e5243" opacity="0.65"/>
+          <rect x="7" y="0" width="5" height="130" fill="#09090b"/>
+        </pattern>
+      </defs>
+
+      <rect x="0" y="0" width="800" height="130" fill="url(#charcoalWall)"/>
+
+      <line x1="205" y1="0" x2="205" y2="130" stroke="#0c0d10" stroke-width="2.5"/>
+      <line x1="402" y1="0" x2="402" y2="130" stroke="#0c0d10" stroke-width="2.2"/>
+      <line x1="595" y1="0" x2="595" y2="130" stroke="#0c0d10" stroke-width="2.5"/>
+      <line x1="205" y1="68" x2="595" y2="68" stroke="#0c0d10" stroke-width="2"/>
+      <line x1="205" y1="70" x2="595" y2="70" stroke="#2f333d" stroke-width="0.8" opacity="0.55"/>
+
+      <rect x="18" y="0" width="185" height="130" fill="url(#flutedSlats)"/>
+      <rect x="18" y="0" width="185" height="130" fill="url(#warmCoveLight)" style="mix-blend-mode: screen;"/>
+      <rect x="18" y="0" width="185" height="4" fill="#FFF8DC"/>
+      <line x1="17" y1="0" x2="17" y2="130" stroke="#08080a" stroke-width="3"/>
+
+      <rect x="597" y="0" width="185" height="130" fill="url(#flutedSlats)"/>
+      <rect x="597" y="0" width="185" height="130" fill="url(#warmCoveLight)" style="mix-blend-mode: screen;"/>
+      <rect x="597" y="0" width="185" height="4" fill="#FFF8DC"/>
+      <line x1="783" y1="0" x2="783" y2="130" stroke="#08080a" stroke-width="3"/>
+    </svg>
+
+    <div class="header-black-dim" aria-hidden="true"></div>
+
+    <a href="#" class="brand-logo">
+      <div class="logo-circle">
+        <svg class="sih-icon" viewBox="0 0 220 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M14 82 L110 12 L152 43 L152 24 C152 17 168 17 168 24 L168 55 L206 82 L188 82 L110 26 L32 82 Z" fill="#D90429"/>
+          <path d="M46 82 L110 36 L174 82 L160 82 L110 46 L60 82 Z" fill="#D90429"/>
+          <rect x="108" y="45" width="4" height="16" fill="#D90429"/>
+          <path d="M97 71 C97 62 123 62 123 71 Z" fill="#D90429"/>
+          <path d="M104 73 C104 77 116 77 116 73 Z" fill="#D90429"/>
+          <line x1="96" y1="79" x2="89" y2="86" stroke="#D90429" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="105" y1="81" x2="102" y2="90" stroke="#D90429" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="115" y1="81" x2="118" y2="90" stroke="#D90429" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="124" y1="79" x2="131" y2="86" stroke="#D90429" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M36 96 H84 L77 104 H50 C46 104 46 111 50 111 H73 C84 111 86 135 72 135 H28 L35 127 H69 C74 127 74 119 69 119 H47 C34 119 32 96 36 96 Z" fill="#D90429"/>
+          <path d="M90 96 H130 L122 104 H115 V127 H122 L130 135 H90 L98 127 H105 V104 H98 Z" fill="#D90429"/>
+          <path d="M138 96 H150 V111 H174 V96 H186 V135 H174 V119 H150 V135 H138 Z" fill="#D90429"/>
+          <line x1="26" y1="143" x2="194" y2="143" stroke="#080808" stroke-width="3"/>
+        </svg>
+      </div>
+
+      <div class="brand-text">
+        <div class="brand-title">SAHARSA INTERIOR HOUSE</div>
+        <div class="brand-sub-row">
+          <span class="sub-line"></span>
+          <span class="brand-location">SAHARSA</span>
+          <span class="sub-line"></span>
+        </div>
+      </div>
+    </a>
+
+    <button class="menu-btn" id="menuToggle" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="#home">Home</a>
+    <a href="#clients-works">Clients &amp; Works</a>
+    <a href="#price-estimator">Estimate Price</a>
+    <a href="#services">Services</a>
+    <a href="#others-services">Other Works</a>
+    <a href="#footer-contact">Contact</a>
+  </nav>
+
+  <!-- 3. HERO BANNER WITH 3 REELS -->
+  <section class="hero-section" id="home">
+    <div class="reel-backdrop" aria-hidden="true">
+      <div class="reel-column-entry entry-1">
+        <div class="reel-column scroll-up">
+          <div class="reel-frame"><img src="https://i.ibb.co/4RK9r4HD/IMG-f0ce4ac0-13f8-447d-ac25-fd97caf65612.jpg" alt=""></div>
+          <div class="reel-frame"><img src="https://i.ibb.co/4RgsfHMz/IMG-aa1e9789-5e4d-442a-84e1-936857bcc933.jpg" alt=""></div>
+          <div class="reel-frame"><img src="https://i.ibb.co/jPMLJ4wn/IMG-394ff7be-5207-4326-b444-4e87fa443abc.jpg" alt=""></div>
+          <div class="reel-frame"><img src="https://i.ibb.co/cSBWqMcY/IMG-bb0b8320-342f-4525-b69f-582770a48a45.jpg" alt=""></div>
+          <div class="reel-frame"><img src="https://i.ibb.co/4RK9r4HD/IMG-f0ce4ac0-13f8-447d-ac25-fd97caf65612.jpg" alt=""></div>
+          <div class="reel-frame"><img src="https://i.ibb.co/4RgsfHMz/IMG-aa1e9789-5e4d-442a-84e1-936857bcc933.jpg" alt=""></div>
+          <div class="reel-frame"><img src="https://i.ibb.co/jPMLJ4wn/IMG-394ff7be-5207-4326-b444-4e87fa443abc.jpg" alt=""></div>
+          <div class="reel-frame"><img src="https://i.ibb.co/cSBWqMcY/IMG-bb0b8320-342f-4525-b69f-582770a48a45.jpg" alt=""></div>
+        </div>
+      </div>
+
+      <div class="reel-column-entry entry-2">
+        <div class="reel-column scroll-down">
+          <div class="reel-frame"><img src="https://i.ibb.co/r2VBcnqR/IMG-bd693c85-8e80-4295-a5c5-f491ee98b395.jpg" alt=""></div>
+          <div class="reel-frame"><img src="https://i.ibb.co/5hJstCWr/IMG-adc73bd5-c726-4913-bb49-9f25cbea373e.jpg" alt=""></div>
+          <div class="reel-frame"><img src="https://i.ibb.co/BVjVNHyN/IMG-bcb6b2ab-390e-4842-b2e8-15e7f119b344.jpg" alt=""></div>
+          <div class="reel-frame"><img src="https://i.ibb.co/rYzFbxc/IMG-dd7dd15c-2da1-4e3f-9d5e-ceed9bf509b9.jpg" alt=""></div>
+          <div class="reel-frame"><img src="https://i.ibb.co/r2VBcnqR/IMG-bd693c85-8e80-4295-a5c5-f491ee98b395.jpg" alt=""></div>
+          <div class="reel-frame"><img src="https://i.ibb.co/5hJstCWr/IMG-adc73bd5-c726-4913-bb49-9f25cbea373e.jpg" alt=""></div>
+          <div class="reel-frame"><img src="https://i.ibb.co/BVjVNHyN/IMG-bcb6b2ab-390e-4842-b2e8-15e7f119b344.jpg" alt=""></div>
+          <div class="reel-frame"><img src="https://i.ibb.co/rYzFbxc/IMG-dd7dd15c-2da1-4e3f-9d5e-ceed9bf509b9.jpg" alt=""></div>
+        </div>
+      </div>
+
+      <div class="reel-column-entry entry-3">
+        <div class="reel-column scroll-up">
+          <div class="reel-frame"><img src="https://i.ibb.co/4RK9r4HD/IMG-f0ce4ac0-13f8-447d-ac25-fd97caf65612.jpg" alt=""></div>
+          <div class="reel-frame"><img src="https://i.ibb.co/jPMLJ4wn/IMG-394ff7be-5207-4326-b444-4e87fa443abc.jpg" alt=""></div>
+          <div class="reel-frame"><img src="https://i.ibb.co/5hJstCWr/IMG-adc73bd5-c726-4913-bb49-9f25cbea373e.jpg" alt=""></div>
+          <div class="reel-frame"><img src="https://i.ibb.co/BVjVNHyN/IMG-bcb6b2ab-390e-4842-b2e8-15e7f119b344.jpg" alt=""></div>
+          <div class="reel-frame"><img src="https://i.ibb.co/4RK9r4HD/IMG-f0ce4ac0-13f8-447d-ac25-fd97caf65612.jpg" alt=""></div>
+          <div class="reel-frame"><img src="https://i.ibb.co/jPMLJ4wn/IMG-394ff7be-5207-4326-b444-4e87fa443abc.jpg" alt=""></div>
+          <div class="reel-frame"><img src="https://i.ibb.co/5hJstCWr/IMG-adc73bd5-c726-4913-bb49-9f25cbea373e.jpg" alt=""></div>
+          <div class="reel-frame"><img src="https://i.ibb.co/BVjVNHyN/IMG-bcb6b2ab-390e-4842-b2e8-15e7f119b344.jpg" alt=""></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <h1 class="hero-title hero-reveal hero-delay-1">Welcome to Saharsa Interior House</h1>
+      <h2 class="hero-subtitle hero-reveal hero-delay-2">Designing Dreams &amp; <em>Creating Spaces</em></h2>
+      <p class="hero-desc hero-reveal hero-delay-3">
+        Design your interior with Saharsa Interior House. Our expert team crafts modern, elegant spaces tailored for your home.
+      </p>
+
+      <div class="hero-features hero-reveal hero-delay-4">
+        <div class="feature-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="4" rx="1"/>
+            <path d="M6 8v3h12V8"/>
+            <line x1="12" y1="11" x2="12" y2="15"/>
+            <path d="M9 18h6"/>
+          </svg>
+          <span>False Ceiling</span>
+        </div>
+
+        <div class="feature-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="7" rx="1"/>
+            <rect x="3" y="13" width="18" height="8" rx="1"/>
+            <line x1="12" y1="3" x2="12" y2="10"/>
+            <line x1="12" y1="13" x2="12" y2="21"/>
+            <circle cx="8" cy="16.5" r="0.8" fill="#ffffff"/>
+            <circle cx="16" cy="16.5" r="0.8" fill="#ffffff"/>
+          </svg>
+          <span>Modular Kitchen</span>
+        </div>
+
+        <div class="feature-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="11" rx="1.5"/>
+            <line x1="8" y1="19" x2="16" y2="19"/>
+            <line x1="12" y1="15" x2="12" y2="19"/>
+          </svg>
+          <span>T.V Unit</span>
+        </div>
+
+        <div class="feature-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="2"/>
+            <line x1="3" y1="9" x2="21" y2="9"/>
+            <line x1="3" y1="15" x2="21" y2="15"/>
+            <line x1="9" y1="4" x2="9" y2="20"/>
+            <line x1="15" y1="4" x2="15" y2="20"/>
+          </svg>
+          <span>P.V.C False Ceiling</span>
+        </div>
+      </div>
+
+      <div class="hero-buttons hero-reveal hero-delay-5">
+        <a href="https://wa.me/917492937011?text=Hello%20Saharsa%20Interior%20House,%20I%20want%20a%20free%20consultation." target="_blank" rel="noopener noreferrer" class="btn-consult">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          <span>Consult</span>
+        </a>
+
+        <a href="tel:+917492937011" class="btn-call">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span>Call</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- 4. HOUSE SHAPE SHOWCASE -->
+    <div class="house-showcase reveal reveal-zoom">
+      <div class="house-outer-border">
+        <div class="house-inner">
+          <div class="house-slides-layer">
+            <img
+              src="https://i.ibb.co/4RK9r4HD/IMG-f0ce4ac0-13f8-447d-ac25-fd97caf65612.jpg"
+              alt="False Ceiling Interior"
+              class="house-zoom-slide slide-1"
+            />
+            <img
+              src="https://i.ibb.co/4RgsfHMz/IMG-aa1e9789-5e4d-442a-84e1-936857bcc933.jpg"
+              alt="Modular Kitchen Design"
+              class="house-zoom-slide slide-2"
+            />
+            <img
+              src="https://i.ibb.co/jPMLJ4wn/IMG-394ff7be-5207-4326-b444-4e87fa443abc.jpg"
+              alt="TV Unit Interior Design"
+              class="house-zoom-slide slide-3"
+            />
+          </div>
+          <div class="house-tint"></div>
+
+          <div class="center-rotator-badge">
+            <svg class="rotating-ring-svg" viewBox="0 0 140 140">
+              <defs>
+                <path id="logoCirclePath" d="M 70, 70 m -52, 0 a 52,52 0 1,1 104,0 a 52,52 0 1,1 -104,0" />
+              </defs>
+              <text fill="#FFF200" font-size="9.2" font-weight="700" letter-spacing="2.3">
+                <textPath href="#logoCirclePath" startOffset="0%">
+                  SAHARSA INTERIOR HOUSE • SAHARSA •
+                </textPath>
+              </text>
+            </svg>
+
+            <div class="center-static-icon">
+              <svg viewBox="0 0 220 155" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:100%;">
+                <path d="M14 82 L110 12 L152 43 L152 24 C152 17 168 17 168 24 L168 55 L206 82 L188 82 L110 26 L32 82 Z" fill="#D90429"/>
+                <path d="M46 82 L110 36 L174 82 L160 82 L110 46 L60 82 Z" fill="#D90429"/>
+                <rect x="108" y="45" width="4" height="16" fill="#D90429"/>
+                <path d="M97 71 C97 62 123 62 123 71 Z" fill="#D90429"/>
+                <path d="M104 73 C104 77 116 77 116 73 Z" fill="#D90429"/>
+                <line x1="96" y1="79" x2="89" y2="86" stroke="#D90429" stroke-width="3.5" stroke-linecap="round"/>
+                <line x1="105" y1="81" x2="102" y2="90" stroke="#D90429" stroke-width="3.5" stroke-linecap="round"/>
+                <line x1="115" y1="81" x2="118" y2="90" stroke="#D90429" stroke-width="3.5" stroke-linecap="round"/>
+                <line x1="124" y1="79" x2="131" y2="86" stroke="#D90429" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M36 96 H84 L77 104 H50 C46 104 46 111 50 111 H73 C84 111 86 135 72 135 H28 L35 127 H69 C74 127 74 119 69 119 H47 C34 119 32 96 36 96 Z" fill="#D90429"/>
+                <path d="M90 96 H130 L122 104 H115 V127 H122 L130 135 H90 L98 127 H105 V104 H98 Z" fill="#D90429"/>
+                <path d="M138 96 H150 V111 H174 V96 H186 V135 H174 V119 H150 V135 H138 Z" fill="#D90429"/>
+                <line x1="26" y1="143" x2="194" y2="143" stroke="#080808" stroke-width="3"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="house-caption">Crafting luxury homes in bihar</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CLIENTS & WORKS -->
+  <section class="clients-works-section" id="clients-works">
+    <div class="clients-works-container">
+      <h2 class="clients-title reveal">Clients &amp; Works</h2>
+
+      <div class="collage-3-grid reveal reveal-zoom">
+        <div class="collage-left-tall">
+          <img src="https://i.ibb.co/4RK9r4HD/IMG-f0ce4ac0-13f8-447d-ac25-fd97caf65612.jpg" alt="False Ceiling Work" />
+        </div>
+
+        <div class="collage-right-stack">
+          <div class="collage-right-item">
+            <img src="https://i.ibb.co/4RgsfHMz/IMG-aa1e9789-5e4d-442a-84e1-936857bcc933.jpg" alt="Modular Kitchen Work" />
+          </div>
+          <div class="collage-right-item">
+            <img src="https://i.ibb.co/cSBWqMcY/IMG-bb0b8320-342f-4525-b69f-582770a48a45.jpg" alt="Wall Paneling Work" />
+          </div>
+        </div>
+      </div>
+
+      <div class="below-collage-split">
+        <div class="tick-points-list reveal reveal-left">
+          <div class="tick-point-row">
+            <span class="tick-circle-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </span>
+            <span>1000+ projects done</span>
+          </div>
+
+          <div class="tick-point-row">
+            <span class="tick-circle-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </span>
+            <span>All types of interior design</span>
+          </div>
+
+          <div class="tick-point-row">
+            <span class="tick-circle-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </span>
+            <span>Works in Pan Bihar</span>
+          </div>
+
+          <div class="tick-point-row">
+            <span class="tick-circle-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </span>
+            <span>Quality Work Always</span>
+          </div>
+        </div>
+
+        <div class="laurel-shine-wrap reveal reveal-right" aria-label="5.0 Rated by Clients">
+          <svg class="laurel-wreath-svg" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M52 128 C28 110 20 76 34 44" stroke="#FFB300" stroke-width="2.2" stroke-linecap="round"/>
+            <ellipse cx="42" cy="116" rx="8" ry="3.5" transform="rotate(35 42 116)" fill="#FFB300"/>
+            <ellipse cx="32" cy="102" rx="8" ry="3.5" transform="rotate(20 32 102)" fill="#FFB300"/>
+            <ellipse cx="26" cy="86" rx="8" ry="3.5" transform="rotate(5 26 86)" fill="#FFB300"/>
+            <ellipse cx="26" cy="70" rx="8" ry="3.5" transform="rotate(-12 26 70)" fill="#FFB300"/>
+            <ellipse cx="31" cy="54" rx="8" ry="3.5" transform="rotate(-28 31 54)" fill="#FFB300"/>
+
+            <path d="M108 128 C132 110 140 76 126 44" stroke="#FFB300" stroke-width="2.2" stroke-linecap="round"/>
+            <ellipse cx="118" cy="116" rx="8" ry="3.5" transform="rotate(-35 118 116)" fill="#FFB300"/>
+            <ellipse cx="128" cy="102" rx="8" ry="3.5" transform="rotate(-20 128 102)" fill="#FFB300"/>
+            <ellipse cx="134" cy="86" rx="8" ry="3.5" transform="rotate(-5 134 86)" fill="#FFB300"/>
+            <ellipse cx="134" cy="70" rx="8" ry="3.5" transform="rotate(12 134 70)" fill="#FFB300"/>
+            <ellipse cx="129" cy="54" rx="8" ry="3.5" transform="rotate(28 129 54)" fill="#FFB300"/>
+          </svg>
+
+          <div class="laurel-badge-content">
+            <div class="laurel-num">5.0</div>
+            <div class="laurel-stars">★★★★★</div>
+            <div class="laurel-sub">Rated by<br>clients</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5.5 CURLY S-RIBBON + PROFESSIONAL PRICE ESTIMATOR -->
+  <section class="estimator-section" id="price-estimator">
+    <div class="estimator-container">
+
+      <!-- Sudden Curly Ribbon Headline -->
+      <div class="curly-ribbon-stage" id="curlyRibbon">
+        <div class="curly-ribbon-svg-wrap">
+          <svg class="curly-ribbon-svg" viewBox="0 0 600 84" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="curlyRedFace" x1="0" y1="0" x2="1" y2="0.4">
+                <stop offset="0%" stop-color="#76070e"/>
+                <stop offset="22%" stop-color="#b4131d"/>
+                <stop offset="50%" stop-color="#8E0B13"/>
+                <stop offset="78%" stop-color="#b8141e"/>
+                <stop offset="100%" stop-color="#6b060c"/>
+              </linearGradient>
+
+              <linearGradient id="curlyRedFold" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#430307"/>
+                <stop offset="100%" stop-color="#7a080f"/>
+              </linearGradient>
+
+              <linearGradient id="curlyGlossOverlay" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"/>
+                <stop offset="45%" stop-color="#ffffff" stop-opacity="0.04"/>
+                <stop offset="100%" stop-color="#000000" stop-opacity="0.18"/>
+              </linearGradient>
+
+              <path id="ribbonTextCurve" d="M 34 54 C 155 24, 300 22, 435 34 C 505 40, 548 33, 572 22" fill="none"/>
+            </defs>
+
+            <path d="M 32 58 C 150 38, 310 34, 450 44 C 510 49, 550 42, 574 32 L 564 56 C 530 66, 470 70, 380 62 C 250 50, 120 58, 22 72 Z"
+                  fill="rgba(0,0,0,0.18)"/>
+
+            <path d="M 16 42 C 6 54, 10 70, 26 76 C 34 79, 40 73, 36 62 C 33 53, 28 47, 34 40 Z"
+                  fill="url(#curlyRedFold)"/>
+
+            <path d="M 584 12 C 594 24, 590 42, 574 48 C 565 51, 560 44, 564 33 C 567 24, 572 18, 566 10 Z"
+                  fill="url(#curlyRedFold)"/>
+
+            <path d="M 16 42 C 125 14, 285 10, 430 22 C 505 28, 555 20, 584 12
+                     L 574 48 C 535 58, 470 62, 375 53 C 245 41, 115 50, 26 76 Z"
+                  fill="url(#curlyRedFace)"/>
+
+            <path d="M 16 42 C 125 14, 285 10, 430 22 C 505 28, 555 20, 584 12
+                     L 574 48 C 535 58, 470 62, 375 53 C 245 41, 115 50, 26 76 Z"
+                  fill="url(#curlyGlossOverlay)"/>
+
+            <text class="curly-text-loop">
+              <textPath id="curlyRibbonTextPath" href="#ribbonTextCurve" startOffset="0%">
+                * ESTIMATE YOUR PRICE AND GET 10% OFF FROM SAHARSA INTERIOR HOUSE * ESTIMATE YOUR PRICE AND GET 10% OFF FROM SAHARSA INTERIOR HOUSE
+              </textPath>
+            </text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Open Layout Without Rectangle -->
+      <div class="open-estimator-layout reveal reveal-zoom">
+
+        <!-- Left: Moving Round Pie Chart -->
+        <div class="open-chart-area">
+          <div class="pie-svg-wrap">
+            <svg id="movingPieSvg" class="pie-chart-svg" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="44" fill="none" stroke="#f0f0f0" stroke-width="20"/>
+              <circle
+                id="pieArcPrimary"
+                class="pie-slice"
+                cx="60" cy="60" r="44"
+                fill="none"
+                stroke="#8E0B13"
+                stroke-width="20"
+                stroke-dasharray="0 276.46"
+                stroke-dashoffset="0"
+              />
+              <circle
+                id="pieArcSecondary"
+                class="pie-slice"
+                cx="60" cy="60" r="44"
+                fill="none"
+                stroke="#FFB300"
+                stroke-width="20"
+                stroke-dasharray="0 276.46"
+                stroke-dashoffset="0"
+              />
+            </svg>
+
+            <div class="pie-center-hole">
+              <span class="pie-hole-sub">Rate/Sq.Ft</span>
+              <span class="pie-hole-total" id="chartRateText">₹85</span>
+              <span class="pie-hole-sqft" id="chartSqftLabel">200 sq.ft</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Custom Square Feet Top + Select Service -->
+        <div class="open-controls-area">
+          <div class="open-field">
+            <label for="customSqftInput" class="label-square-feet">Custom Square Feet</label>
+            <div class="pro-input-shell">
+              <input
+                type="number"
+                id="customSqftInput"
+                class="pro-number-input"
+                min="1"
+                max="100000"
+                value="200"
+                placeholder="Enter sq.ft"
+              />
+              <span class="pro-unit-tag">SQ.FT</span>
+            </div>
+          </div>
+
+          <div class="open-field">
+            <label for="serviceSelect" class="label-select-service">Select Service</label>
+            <select id="serviceSelect" class="pro-select">
+              <optgroup label="Ceiling &amp; Wall Designing">
+                <option value="fluted" data-rate="85">Fluted (₹85/sq.ft)</option>
+                <option value="pvc-ceiling" data-rate="60">PVC Ceiling (₹60/sq.ft)</option>
+                <option value="wpc-ceiling" data-rate="249">WPC Ceiling (₹249/sq.ft)</option>
+                <option value="gypsum" data-rate="75">Gypsum (₹75/sq.ft)</option>
+                <option value="pop" data-rate="170">POP (₹170/sq.ft)</option>
+                <option value="wpc" data-rate="250">WPC (₹250/sq.ft)</option>
+                <option value="pvc-on-wall" data-rate="40">PVC on Wall (₹40/sq.ft)</option>
+                <option value="fluted-on-wall" data-rate="75">Fluted on Wall (₹75/sq.ft)</option>
+                <option value="wpc-on-wall" data-rate="199">WPC on Wall (₹199/sq.ft)</option>
+              </optgroup>
+              <optgroup label="Modular Kitchen">
+                <option value="kitchen-century" data-rate="2250">Modular Kitchen with Century &amp; Century Mica + Godrej Hinge (₹2,250/sq.ft)</option>
+                <option value="kitchen-oneply" data-rate="1999">Modular Kitchen with One Ply + Godrej Hinge (₹1,999/sq.ft)</option>
+              </optgroup>
+              <optgroup label="Furniture &amp; Decorative Work">
+                <option value="tv-unit" data-rate="950">TV Unit (₹950/sq.ft)</option>
+                <option value="decorative-company" data-rate="1950">Decorative Work - With Company Material (₹1,950/sq.ft)</option>
+                <option value="decorative-other" data-rate="1050">Decorative Work - With Other Material (₹1,050/sq.ft)</option>
+                <option valu
